@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cute Confession 💌</title>
+  <style>
+    :root {
+      --bg1: #fdf2f8; /* pink-50 */
+      --bg2: #e0f2fe; /* sky-100 */
+      --card: rgba(255, 255, 255, 0.7);
+      --text: #0f172a; /* slate-900 */
+      --muted: #475569; /* slate-600 */
+      --accent: #ef4444; /* red-500 */
+      --accent-2: #8b5cf6; /* violet-500 */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+    }
+    .card {
+      width: min(92vw, 560px);
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      padding: 28px;
+      border: 1px solid rgba(0,0,0,.06);
+      position: relative;
+    }
+    .title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: .2px;
+      margin: 0 0 12px;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .step {
+      display: none;
+      animation: fade .35s ease;
+    }
+    .step.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .q {
+      font-size: clamp(18px, 2.5vw, 20px);
+      font-weight: 700;
+      margin: 8px 0 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .06s ease, box-shadow .2s ease;
+      background: radial-gradient(120% 120% at 50% 0%, #fda4af, #fb7185 60%, #f43f5e);
+      color: white;
+      box-shadow: 0 8px 20px rgba(244,63,94,.35);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.secondary {
+      background: radial-gradient(120% 120% at 50% 0%, #a78bfa, #8b5cf6 60%, #6d28d9);
+      box-shadow: 0 8px 20px rgba(139,92,246,.35);
+    }
+
+    .footer { margin-top: 16px; color: var(--muted); font-size: 12px; text-align: center; }
+
+    .progress { display: flex; gap: 8px; margin: 12px 0 22px; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(15,23,42,.15);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .dot.active { background: linear-gradient( to bottom right, #fb7185, #8b5cf6 ); transform: scale(1.2); }
+
+    /* Final screen */
+    .final {
+      display: none;
+      text-align: center;
+      padding: 30px 10px 10px;
+    }
+    .final.active { display: block; }
+    .love {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: .5px;
+      background: linear-gradient(90deg, #ef4444, #f97316, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ef4444);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background-size: 200% 100%;
+      animation: hue 4s linear infinite;
+    }
+    @keyframes hue { to { background-position: 200% 0; } }
+
+    .note { color: var(--muted); font-size: 14px; }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 18px;
+      pointer-events: none;
+      animation: floatUp 2.6s ease-out forwards;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+      z-index: 9999;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(.9); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120px) scale(1.4); opacity: 0; }
+    }
+
+    /* Cute corner badge */
+    .badge {
+      position: absolute; right: 14px; top: 14px; font-size: 12px; font-weight: 800; color: #be123c;
+      background: #ffe4e6; border: 1px solid #fecdd3; padding: 6px 10px; border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="app">
+    <div class="badge">for Riddhi ❤️</div>
+    <h1 class="title">Tiny Love Quiz</h1>
+    <p class="subtitle">2–3 taps only. If you pass, you unlock a surprise ✨</p>
+
+    <div class="progress" id="progress"></div>
+
+    <div class="steps">
+      <div class="step active" data-label="Next if you are my bhains 🐃">
+        <div class="q">Tap <strong>Next</strong> if you are my <em>bhains</em> 🐃</div>
+        <button class="btn" data-next>Next if you are my bhains 🐃 →</button>
+      </div>
+
+      <div class="step" data-label="Next if you kuchipuchi 😘">
+        <div class="q">Tap <strong>Next</strong> if you <em>kuchipuchi</em> 😘</div>
+        <button class="btn secondary" data-next>Next if you kuchipuchi 😘 →</button>
+      </div>
+
+      <div class="step" data-label="Pakka? Then submit 💌">
+        <div class="q">Pakka na? If yes, press <strong>Submit</strong> 💌</div>
+        <button class="btn" id="submitBtn">Submit 💌</button>
+      </div>
+    </div>
+
+    <div class="final" id="final">
+      <div class="love" id="loveText">I LOVE YOU meri Riddhiiiiiiiiii 💖</div>
+      <p class="note">Now that it's official, ice cream date? 🍦</p>
+    </div>
+
+    <div class="footer">Tip: Change the name or lines inside the file to personalize more.</div>
+  </div>
+
+  <script>
+    // ——— CONFIG ———
+    const NAME = "Riddhi"; // change this if needed
+
+    // Auto-inject name wherever needed
+    const loveText = document.getElementById('loveText');
+    loveText.textContent = `I LOVE YOU meri ${NAME}iiiiiiiiiii 💖`;
+
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const progress = document.getElementById('progress');
+    const finalView = document.getElementById('final');
+    let current = 0;
+
+    // Build progress dots
+    function renderDots(idx) {
+      progress.innerHTML = '';
+      steps.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === idx ? ' active' : '');
+        progress.appendChild(d);
+      });
+    }
+    renderDots(current);
+
+    function goNext() {
+      steps[current].classList.remove('active');
+      current = Math.min(current + 1, steps.length - 1);
+      steps[current].classList.add('active');
+      renderDots(current);
+    }
+
+    // Attach next handlers
+    steps.forEach((step) => {
+      const nextBtn = step.querySelector('[data-next]');
+      if (nextBtn) nextBtn.addEventListener('click', goNext);
+    });
+
+    // Submit handler -> show final message + hearts
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      steps[current].classList.remove('active');
+      document.querySelector('.title').textContent = 'Yay! 🎉';
+      document.querySelector('.subtitle').textContent = `Approved by ${NAME} ✔`;
+      finalView.classList.add('active');
+      renderDots(-1);
+      burstHearts();
+      burstHearts();
+      burstHearts();
+    });
+
+    // Cute floating heart burst
+    function burstHearts() {
+      const emojis = ['💖','💘','💝','💗','💓','💕','🫶','✨'];
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const startX = 20 + Math.random() * 60; // %
+        const startY = 56 + Math.random() * 10; // %
+        h.style.left = startX + 'vw';
+        h.style.top = startY + 'vh';
+        h.style.animationDelay = (Math.random() * 0.6) + 's';
+        h.style.fontSize = (16 + Math.random() * 22) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2800);
+      }
+    }
+
+    // Optional: allow Enter key to advance
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const submitVisible = document.getElementById('submitBtn').offsetParent !== null;
+        if (submitVisible) {
+          document.getElementById('submitBtn').click();
+        } else {
+          const btn = steps[current].querySelector('[data-next]');
+          if (btn) btn.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
